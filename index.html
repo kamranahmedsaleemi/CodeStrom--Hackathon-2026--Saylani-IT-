@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mehfooz — Public Safety &amp; Emergency Response</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Bricolage+Grotesque:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff8ee;--card:#fff;--well:#f7f3ec;--line:#eadfce;--text:#23303f;--mute:#617083;--amber:#a85d00;--red:#c93a32;--mint:#087a63;--sky:#1d6fb8;--teal:#0d6f68;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(900px 420px at 15% -5%,#182749,transparent),var(--bg);color:var(--text);font:14px/1.5 "Nunito Sans",system-ui,sans-serif;min-height:100vh}
+h1,h2,.num{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
+h2{font-size:15px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#17233d;border-radius:10px;padding:7px 13px;font-weight:600;font-size:12.5px;transition:.15s}
+button:hover{filter:brightness(1.2)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1220px;margin:auto;padding:0 18px;width:100%}
+header{position:sticky;top:env(safe-area-inset-top,0);z-index:5;background:rgba(10,17,33,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+header .wrap{padding-block:13px}
+.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#ffd18a,#e59a34);color:#211503;font:700 19px "Bricolage Grotesque",sans-serif}
+h1{font-size:19px}
+.sub,.mute{color:var(--mute);font-size:12px}
+.tag,.badge{font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px;color:var(--c,var(--amber));background:color-mix(in srgb,var(--c,var(--amber)) 14%,transparent)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:p 1.8s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 currentColor}75%,100%{box-shadow:0 0 0 8px transparent}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+.live{color:var(--mint);font-weight:700;font-size:12px;margin-right:6px}
+.ghost{color:var(--amber)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 32px -20px #000}
+#toast{margin-top:14px;border-color:var(--amber);padding:10px 16px;justify-content:space-between}
+[hidden]{display:none!important}
+.sos{margin-top:18px;display:grid;grid-template-columns:5fr 4fr 3fr;gap:12px;border-color:rgba(255,102,115,.28);background:linear-gradient(110deg,#141f37 55%,#2a1a30)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cats button[aria-pressed=true]{background:rgba(255,102,115,.17);border-color:var(--red);color:#8f211b}
+input,select{background:var(--well);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;min-width:0}
+#sos{background:linear-gradient(180deg,#f4505f,#d42e45);border:0;font:700 14px "Bricolage Grotesque",sans-serif;color:#fff;display:flex;justify-content:center;align-items:center;gap:12px;min-height:44px;box-shadow:0 8px 24px -8px #f4505f}
+#dispatch{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;color:var(--amber)}
+main{display:grid;grid-template-columns:7fr 5fr;gap:16px;padding-block:16px}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+form{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin-top:12px}
+form>*{grid-column:span 4}
+#notes{grid-column:span 9}
+form button{grid-column:span 3}
+.primary{background:var(--amber);color:#221603;border:0}
+.filters{background:var(--well);padding:4px;border-radius:12px}
+.filters button{border:0;background:none;color:var(--mute);padding:4px 11px}
+.filters button[aria-pressed=true]{background:var(--amber);color:#221603}
+#list{display:grid;gap:10px;max-height:440px;overflow:auto;margin-top:14px}
+article{background:var(--well);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;padding:13px 14px;display:grid;gap:8px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpis .card{padding:13px 15px}
+.num{font-size:27px;font-weight:700}
+footer{padding-bottom:20px}
+body{background:linear-gradient(180deg,#ffead2,#fff8ee 420px) no-repeat,var(--bg)}
+header{background:var(--teal);color:#fff;border:0}
+header .sub{color:#d5f1ec}
+header button{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
+header .live{color:#b9f5df}
+header .tag{background:#ffd98a;color:#4a2d00}
+.logo{background:#ffd98a}
+button{background:#fff;border-radius:99px}
+button:hover{filter:brightness(.95)}
+.card{border-radius:22px;box-shadow:0 14px 34px -24px rgba(120,80,30,.45)}
+.sos{background:#fff;border:2px solid #f6b5a8}
+.cats button{border-radius:14px}
+.cats button[aria-pressed=true]{background:#ffe5df;border-color:var(--red);color:#8f211b}
+input,select{border-radius:14px}
+#sos{background:#d63f36;border-radius:99px;box-shadow:0 10px 22px -10px #d63f36}
+.primary,.filters button[aria-pressed=true]{background:var(--teal);color:#fff;border:0}
+.filters,.filters button{border-radius:99px}
+article{background:#fffdf9;border-left-width:6px}
+.kpis .card:nth-child(1){background:#ffe8e3}.kpis .card:nth-child(2){background:#fff0cf}.kpis .card:nth-child(3){background:#dcf3e9}
+body{background:radial-gradient(700px 360px at 100% 0,#d5f1e8,transparent),linear-gradient(180deg,#ffe7cf,#fffaf3 480px) no-repeat,#fffaf3;font-size:15px}
+header{background:linear-gradient(110deg,#0b5f63,#14857a);box-shadow:0 8px 24px -14px #0b5f63}
+.sos{grid-template-columns:5fr 4fr 3fr;align-items:end;border:1px solid #f6c3b8;box-shadow:0 20px 44px -26px rgba(201,58,50,.5)}
+.step{font-weight:700;margin-bottom:8px}
+.step b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;margin-right:8px}
+.where{display:grid;gap:8px}
+.cats button{padding:12px 4px;font-size:13px}
+#sos{width:100%;min-height:92px;font-size:18px;border-radius:20px}
+.calls{display:grid;gap:8px;margin-top:12px}
+.calls a{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:14px;text-decoration:none;color:var(--text);font-weight:700;background:color-mix(in srgb,var(--c) 11%,#fff)}
+.calls b{color:var(--c);font:700 20px "Bricolage Grotesque",sans-serif}
+body{background:radial-gradient(600px 420px at 0 0,#e9ddff,transparent),radial-gradient(700px 460px at 100% 10%,#ffe1c7,transparent),#fbf7ff;color:#261c3b}
+:root{--teal:#4b2a82;--line:#e7ddf3;--well:#f6f1fc;--mute:#6b6080}
+header{background:linear-gradient(115deg,#241046,#4b2a82 55%,#7a3b8f);border-bottom:3px solid #e8bd62;box-shadow:0 12px 30px -16px #241046}
+h1{letter-spacing:.01em}
+.logo,header .tag{background:linear-gradient(135deg,#ffe7ad,#d9a441);color:#2b1650}
+.card{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-color:#fff;box-shadow:0 1px 0 #fff inset,0 22px 45px -28px rgba(75,42,130,.45)}
+.sos{border:1px solid #e8bd62}
+#sos{background:linear-gradient(145deg,#ff5f6d,#c31d4b);box-shadow:0 0 0 5px rgba(220,45,80,.13),0 18px 30px -14px #c31d4b}
+#share{display:block;text-align:center;margin-top:14px;padding:10px;border-radius:99px;background:#e3f7ea;color:#0b6b3a;font-weight:700;text-decoration:none}
+button,.calls a,#share,article{transition:transform .18s,box-shadow .18s,filter .18s}
+button:hover,.calls a:hover,#share:hover,article:hover{transform:translateY(-2px);box-shadow:0 10px 20px -14px #4b2a82}
+button:active,.calls a:active{transform:scale(.97)}
+article{animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#call{position:fixed;inset:0;z-index:20;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:28px;text-align:center;color:#fff;background:linear-gradient(160deg,#241046,#4b2a82 60%,#7a3b8f)}
+#call h2{font-size:24px}
+.cNum{font:700 52px "Bricolage Grotesque",sans-serif;color:#ffd98a}
+.ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:40px;background:rgba(255,255,255,.14)}
+#call.on .ring{animation:p 1.4s infinite;color:#ffd98a}
+.say{max-width:360px;background:rgba(255,255,255,.12);border-radius:16px;padding:12px 16px}
+#cDial,#call button{width:min(320px,100%);padding:14px;border-radius:99px;font-weight:700;font-size:15px;text-align:center}
+#cDial{background:#14854f;color:#fff;text-decoration:none}
+#call button{color:#261c3b}
+@media(max-width:900px){main,.sos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){form>*,#notes,form button{grid-column:1/-1}.cats{grid-template-columns:1fr 1fr}.sub{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap row between">
+ <div class="row"><div class="logo">M</div><div><div class="row"><h1>Mehfooz</h1><span class="tag">Public Safety</span></div><p class="sub">Technology-driven emergency response &amp; dispatch</p></div></div>
+ <div class="row"><span class="row live"><i class="dot"></i>LIVE</span><button id="demo" class="ghost">Quick Demo</button><button id="reset">Reset</button></div>
+</div></header>
+
+<div class="wrap">
+ <div id="toast" class="card row" role="status" hidden><span id="toastText"></span><button id="toastClose" aria-label="Dismiss">✕</button></div>
+ <section class="card sos">
+  <div><p class="step"><b>1</b>What happened?</p><div class="cats" role="group" aria-label="Emergency categories">
+   <button data-cat="Medical" aria-pressed="true">🏥 Medical</button><button data-cat="Police" aria-pressed="false">🚔 Police</button><button data-cat="Fire" aria-pressed="false">🔥 Fire</button><button data-cat="Hazard" aria-pressed="false">⚠️ Hazard</button>
+  </div></div>
+  <div><p class="step"><b>2</b>Where are you?</p><div class="where"><select id="pick" aria-label="Karachi area"></select><input id="gps" value="Karachi Cantonment" aria-label="Exact place" placeholder="Street or landmark"></div></div>
+  <div><p class="step"><b>3</b>Send alert (demo)</p><button id="sos"><i class="dot"></i><span id="sosLabel">TRIGGER SOS</span></button><a id="share" href="https://wa.me/" target="_blank" rel="noopener">💬 Share location on WhatsApp</a></div>
+  <div id="dispatch" class="row between" hidden><span id="dispatchText"></span><button id="cancel">Cancel Countdown</button></div>
+ </section>
+</div>
+
+<main class="wrap">
+ <div class="col">
+  <section class="card">
+   <div class="row between"><h2>Report Incident</h2><span class="mute">Fast Triage Intake</span></div>
+   <form id="form">
+    <select id="cat" aria-label="Category"><option>Medical</option><option>Police</option><option>Fire</option><option>Hazard</option></select>
+    <select id="sev" aria-label="Severity"><option>Critical</option><option selected>High</option><option>Moderate</option></select>
+    <input id="area" placeholder="Area / Landmark" aria-label="Location">
+    <input id="notes" placeholder="Brief description (e.g., traffic pileup, injury)..." aria-label="Notes">
+    <button class="primary">Log Alert</button>
+   </form>
+  </section>
+  <section class="card">
+   <div class="row between"><h2>Live Alerts Feed</h2><div class="filters"><button data-filter="All">All</button><button data-filter="Active">Active</button><button data-filter="Resolved">Resolved</button></div></div>
+   <input id="find" type="search" placeholder="Search alerts by area or type…" aria-label="Search alerts" style="margin-top:12px"><div id="list"></div>
+  </section>
+ </div>
+ <div class="col">
+  <div class="kpis">
+   <div class="card"><p class="mute">Active</p><p class="num" id="kActive" style="color:var(--red)"></p></div>
+   <div class="card"><p class="mute">Avg ETA</p><p class="num" id="kEta" style="color:var(--amber)"></p></div>
+   <div class="card"><p class="mute">Resolved</p><p class="num" id="kDone" style="color:var(--mint)"></p></div>
+  </div>
+  <section class="card">
+   <h2>Real Emergency? Call Now</h2><p class="mute">Choose a service to open its call screen</p>
+   <div class="calls"><a href="tel:15" style="--c:#1d6fb8"><span>🚔 Police</span><b>15</b></a><a href="tel:1122" style="--c:#c93a32"><span>🆘 Rescue</span><b>1122</b></a><a href="tel:16" style="--c:#a85d00"><span>🔥 Fire Brigade</span><b>16</b></a><a href="tel:115" style="--c:#087a63"><span>🚑 Edhi Ambulance</span><b>115</b></a><a href="tel:1020" style="--c:#6b4bb8"><span>🚑 Chhipa Ambulance</span><b>1020</b></a></div>
+  </section>
+ </div>
+</main>
+<footer class="wrap mute">Prototype only: SOS is simulated and contacts no one. In a real emergency, call 15 (police) or 1122 (rescue).</footer>
+
+<div id="call" role="dialog" aria-modal="true" aria-labelledby="cName" hidden>
+ <div class="ring">📞</div><h2 id="cName"></h2><p class="cNum" id="cNum"></p>
+ <p id="cState" role="status"></p><p class="say" id="cSay"></p>
+ <a id="cDial">Dial now (real call)</a>
+ <button id="cPractice">Practice call (demo)</button>
+ <button id="cEnd">Close</button>
+</div>
+<script>
+const $=id=>document.getElementById(id), all=s=>document.querySelectorAll(s);
+const mk=(id,category,severity,area,notes,status,time,x,y)=>({id,category,severity,area,notes,status,time,x,y});
+const base=()=>[
+ mk('INC-101','Medical','Critical','Saddar Junction','Road accident with two injured commuters; lane partially blocked.','Active','2m ago',195,125),
+ mk('INC-102','Hazard','High','Drigh Road Underpass','Waterlogging and exposed cabling reported after heavy rain.','Active','7m ago',355,185),
+ mk('INC-103','Police','Moderate','Clifton Block 2','Crowd control requested near public gathering.','Resolved','24m ago',125,225)];
+let items=base(), filter='All', cat='Medical', timer=null;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rand=(a,n)=>a+Math.floor(Math.random()*n);
+const newId=()=>{let i;do{i='INC-'+rand(200,799)}while(items.some(x=>x.id===i));return i};
+const here=()=>$('gps').value.split('(')[0].trim()||'Sector 4';
+const toast=m=>{$('toastText').textContent=m;$('toast').hidden=false};
+const color={Critical:'var(--red)',High:'var(--amber)',Moderate:'var(--sky)'};
+
+function render(){
+ const active=items.filter(i=>i.status==='Active');
+ $('kActive').textContent=active.length;
+ $('kDone').textContent=items.length-active.length;
+ $('kEta').textContent=(active.length?(3.4+active.length*.4).toFixed(1):'3.1')+'m';
+ all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));
+ try{localStorage.setItem('mehfooz',JSON.stringify(items))}catch{}
+ const q=$('find').value.trim().toLowerCase();
+ const shown=items.filter(i=>(filter==='All'||i.status===filter)&&`${i.category} ${i.area} ${i.notes}`.toLowerCase().includes(q));
+ $('list').innerHTML=shown.map(i=>`<article style="--c:${i.status==='Active'?color[i.severity]:'var(--mint)'}">
+ <div class="row between"><div class="row"><span class="mute">${i.id}</span><b>${i.category}</b><span class="badge" style="--c:${color[i.severity]}">${i.severity}</span></div><span class="mute">${i.status} • ${i.time}</span></div>
+ <p><b>${esc(i.area)}:</b> ${esc(i.notes)}</p>
+ <div class="row">${i.status==='Active'?`<button data-act="escalate" data-id="${i.id}" style="color:var(--red)">Escalate</button><button data-act="resolve" data-id="${i.id}" style="color:var(--mint)">Resolve</button>`:`<button data-act="reopen" data-id="${i.id}">Reopen</button>`}</div></article>`).join('')||`<p class="mute">No matching alerts.</p>`;
+}
+function add(c,sev,area,notes,x=rand(90,320),y=rand(65,200),id=newId()){items.unshift(mk(id,c,sev,area,notes,'Active','Just now',x,y));render();return id}
+function stop(){clearInterval(timer);timer=null;$('dispatch').hidden=true;$('sosLabel').textContent='TRIGGER SOS'}
+
+all('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;$('cat').value=cat;all('[data-cat]').forEach(o=>o.setAttribute('aria-pressed',o===b))});
+all('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
+$('list').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const i=items.find(x=>x.id===b.dataset.id),a=b.dataset.act;
+ if(a==='escalate'){i.severity='Critical';toast(i.id+' escalated to Critical priority.')}
+ else{i.status=a==='resolve'?'Resolved':'Active';toast(i.id+(a==='resolve'?' marked as Resolved.':' reopened in Active feed.'))}
+ render()};
+const AREAS={
+ 'South':'Karachi Cantonment,Saddar,Clifton,Defence (DHA),Civil Lines,Garden,Lyari,Kharadar,Mithadar,Ranchore Line,Soldier Bazaar',
+ 'East':'PECHS,Gulshan-e-Iqbal,Gulistan-e-Jauhar,Bahadurabad,Jamshed Town,Tariq Road,Scheme 33,Safoora Goth,Sohrab Goth,University Road',
+ 'Central':'North Nazimabad,Nazimabad,Federal B Area,Liaquatabad,Gulberg,North Karachi,New Karachi,Buffer Zone',
+ 'West':'Orangi Town,Mominabad,Manghopir,Surjani Town',
+ 'Keamari':'Keamari,Baldia Town,SITE,Mauripur,Hawkesbay',
+ 'Korangi':'Korangi,Landhi,Shah Faisal Colony,Model Colony',
+ 'Malir':'Malir,Malir Cantonment,Airport,Gulshan-e-Hadeed,Steel Town,Bin Qasim,Gadap,Bahria Town Karachi'};
+$('pick').innerHTML=Object.entries(AREAS).map(([d,l])=>`<optgroup label="Karachi ${d}">${l.split(',').map(a=>`<option>${a}</option>`).join('')}</optgroup>`).join('');
+$('pick').onchange=e=>{$('gps').value=$('area').value=e.target.value;toast('Area set to '+e.target.value+'.')};
+$('sos').onclick=()=>{if(timer)return;let n=3;$('dispatch').hidden=false;$('sosLabel').textContent='DISPATCHING...';
+ const show=()=>$('dispatchText').textContent=`SOS armed for ${cat} at ${$('gps').value} — dispatching in ${n}s...`;show();
+ timer=setInterval(()=>{if(--n>0)return show();stop();const id=add(cat,'Critical',here(),'One-tap SOS trigger dispatched to nearest unit.');toast(`SOS dispatched (simulated)! Logged ${id} (${cat}).`)},1000)};
+$('cancel').onclick=()=>{stop();toast('SOS countdown cancelled.')};
+$('form').onsubmit=e=>{e.preventDefault();const c=$('cat').value,s=$('sev').value;const id=add(c,s,$('area').value.trim()||here(),$('notes').value.trim()||'Field report submitted via Mehfooz intake.');e.target.reset();toast(`Logged ${id} (${c} • ${s}).`)};
+$('demo').onclick=()=>{const id=add('Fire','Critical','PECHS Block 6','Demo alert: Transformer spark reported near commercial lane.',275,155);toast(`Demo alert ${id} added to live feed.`)};
+$('reset').onclick=()=>{stop();$('pick').selectedIndex=0;$('gps').value='Karachi Cantonment';$('form').reset();items=base();filter='All';$('find').value='';render();toast('State reset to baseline sector incidents.')};
+$('find').oninput=render;
+$('share').onclick=e=>{e.currentTarget.href='https://wa.me/?text='+encodeURIComponent(`I need help (${cat}). My location: ${here()}, Karachi. Please call me.`)};
+try{const saved=JSON.parse(localStorage.getItem('mehfooz'));if(Array.isArray(saved))items=saved}catch{}
+let ringing=null;
+function quiet(){clearInterval(ringing);ringing=null;$('call').classList.remove('on');$('cPractice').textContent='Practice call (demo)';$('cState').textContent='Not connected yet. Tap “Dial now” to call for real.'}
+all('.calls a').forEach(a=>a.onclick=e=>{e.preventDefault();quiet();const n=a.querySelector('b').textContent;
+ $('cName').textContent=a.querySelector('span').textContent;$('cNum').textContent=n;$('cDial').href='tel:'+n;$('cDial').textContent='Dial '+n+' now (real call)';
+ $('cSay').textContent=`Say: “I need ${cat.toLowerCase()} help. I am at ${here()}, Karachi.”`;$('call').hidden=false;$('cDial').focus()});
+$('cPractice').onclick=()=>{if(ringing)return quiet();let t=0;$('call').classList.add('on');$('cPractice').textContent='Stop practice';
+ const tick=()=>$('cState').textContent=`PRACTICE ONLY, no one is on the line · ${t<3?'ringing…':'say your message now'} 0:${String(t).padStart(2,'0')}`;tick();
+ ringing=setInterval(()=>{if(++t>30)return quiet();tick()},1000)};
+$('cEnd').onclick=()=>{quiet();$('call').hidden=true};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('cEnd').click()});
+$('toastClose').onclick=()=>$('toast').hidden=true;
+render();
+</script>
+</body>
+</html>
